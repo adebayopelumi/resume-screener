@@ -3,8 +3,9 @@ ResumeInt analyzes resumes using sentence embeddings, cosine similarity, and aut
 
 ## Features
 
-- **Single Resume Analysis** — compare one resume with a job description and receive an overall similarity score.
-- **Batch Resume Ranking** — upload multiple resumes and rank candidates by semantic similarity.
+- **Single Resume Analysis** — compare one resume with a job description and receive a match score.
+- **Batch Resume Ranking** — upload multiple resumes and rank candidates by match score.
+- **Adjustable Scoring** — a slider sets how much of the match score comes from skill match versus semantic similarity.
 - **Skill Gap Analysis** — identify matched skills, missing skills, and the overall skill-match rate.
 - **Multiple File Formats** — upload resumes as PDF, DOCX, or TXT files.
 - **Visual Reports** — view score charts, skill breakdowns, category coverage, and candidate leaderboards.
@@ -16,10 +17,10 @@ ResumeInt analyzes resumes using sentence embeddings, cosine similarity, and aut
 1. Paste a job description into the app.
 2. Upload one resume or a batch of resumes.
 3. ResumeInt extracts text from each document.
-4. Sentence embeddings are generated for the resume and job description.
-5. Cosine similarity is used to calculate a semantic match score.
-6. Skills are extracted and compared to show matched and missing requirements.
-7. Results are displayed as scores, charts, and ranked candidate summaries.
+4. **Semantic similarity.** Each document is split into overlapping chunks of 128 tokens, and every chunk is embedded with the `all-MiniLM-L6-v2` sentence-transformer model. The model reads at most 256 tokens per input, so chunking makes sure the whole resume is used and not just its first paragraph. For each chunk of the job description, ResumeInt finds the most similar resume chunk (cosine similarity), then averages those best matches.
+5. **Skill match.** Skills from the built-in list (`data/skills_db.py`) are found in the resume and the job description. The list understands alternative spellings (`sklearn` → `scikit-learn`, `k8s` → `kubernetes`) and plurals. Words that are also everyday English (`Go`, `R`, `Swift`, `RAG`) only count when written like a skill, for example `Python, Go` or `experience in R`. Skill match = matched skills ÷ skills in the job description.
+6. **Match score** = `(100 − w)%` × semantic similarity + `w%` × skill match, where `w` is the skill weight slider (default 40%). If the job description contains none of the known skills, the match score is the semantic similarity alone.
+7. Candidates are ranked by match score. A match score of 70% or more counts as a strong match and 45–70% as a potential match. These thresholds are rules of thumb, not calibrated values.
 
 ## Tech Stack
 
@@ -51,7 +52,8 @@ resume-screener/
 └── src/
     ├── pdf_parser.py      # PDF, DOCX, and TXT text extraction
     ├── skill_extractor.py # Skill extraction and overlap analysis
-    └── embeddings.py      # Similarity scoring and resume ranking
+    ├── embeddings.py      # Chunked embeddings and semantic similarity
+    └── scoring.py         # Match score (similarity + skills) and ranking
 ```
 
 ## Installation
@@ -113,6 +115,7 @@ http://localhost:8501
 2. Paste the job description.
 3. Upload a PDF, DOCX, or TXT resume.
 4. Review:
+   - match score
    - semantic similarity score
    - skill-match percentage
    - matched skills
@@ -127,8 +130,8 @@ http://localhost:8501
 3. Upload multiple resumes.
 4. Review:
    - ranked candidates
-   - similarity scores
-   - average similarity
+   - match, semantic and skill scores
+   - average match score
    - number of strong matches
    - top-candidate skill breakdown
 
@@ -186,7 +189,6 @@ python generate_icon.py
 ## Future Improvements
 
 - Export reports as CSV or PDF
-- Add configurable scoring weights
 - Support custom skill dictionaries
 - Add resume anonymization
 - Improve explainability for similarity scores
