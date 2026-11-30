@@ -207,7 +207,7 @@ git push origin feature/your-feature-name
 
 ## License
 
-No license has been added yet. Add a `LICENSE` file before distributing or accepting external contributions.
+This project is licensed under the [MIT License](LICENSE).
 
 ---
 
