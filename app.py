@@ -23,6 +23,9 @@ st.markdown("""
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap');
 
 * { font-family: 'JetBrains Mono', 'Courier New', monospace !important; }
+/* Streamlit icons are words ("keyboard_arrow_right", "add") drawn as symbols by
+   their own font. Without it they show up as plain text. */
+[data-testid="stIconMaterial"] { font-family: 'Material Symbols Rounded' !important; }
 
 /* Hide ALL Streamlit chrome */
 #MainMenu { visibility: hidden !important; }
