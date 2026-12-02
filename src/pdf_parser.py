@@ -1,5 +1,6 @@
 import pdfplumber
 from docx import Document
+from docx.table import Table
 import re
 
 
@@ -13,10 +14,29 @@ def extract_text_from_pdf(file) -> str:
     return clean_text(text)
 
 
+def _docx_lines(container) -> list[str]:
+    """Paragraph and table text in document order, including tables inside tables.
+
+    Many resume templates put skills or the whole layout in tables, which
+    doc.paragraphs alone skips.
+    """
+    lines = []
+    for block in container.iter_inner_content():
+        if isinstance(block, Table):
+            seen = set()  # a merged cell appears once per grid cell it spans
+            for row in block.rows:
+                for cell in row.cells:
+                    if cell._tc not in seen:
+                        seen.add(cell._tc)
+                        lines.extend(_docx_lines(cell))
+        else:
+            lines.append(block.text)
+    return lines
+
+
 def extract_text_from_docx(file) -> str:
     doc = Document(file)
-    text = "\n".join(para.text for para in doc.paragraphs)
-    return clean_text(text)
+    return clean_text("\n".join(_docx_lines(doc)))
 
 
 def extract_text(file, filename: str) -> str:
