@@ -1,0 +1,31 @@
+Machine Learning Engineer
+Northwind Analytics - London (hybrid) - Full-time
+
+About us
+Northwind Analytics builds demand forecasting and product recommendation software for retail chains. Our models decide what thousands of stores order every day, so they have to be accurate, reliable and explainable.
+
+The role
+We are hiring a Machine Learning Engineer to design, build and run the models behind our products, from the first experiment to monitored production services.
+
+What you will do
+- Design, train and evaluate machine learning models for demand forecasting, recommendations and customer analytics.
+- Build deep learning models with PyTorch or TensorFlow, and classical models with scikit-learn and XGBoost.
+- Take models to production: package them with Docker, serve them with FastAPI and deploy them on Kubernetes in AWS.
+- Build data pipelines with SQL, Apache Spark and Airflow, and track experiments with MLflow.
+- Set up CI/CD, testing and monitoring for models in production.
+- Work with product managers and data engineers, and explain results clearly to non-technical colleagues.
+
+What we are looking for
+- 3+ years of experience building machine learning systems in Python.
+- Strong statistics, feature engineering and model evaluation skills.
+- Hands-on deep learning experience (PyTorch preferred).
+- Experience deploying models to production with Docker and Kubernetes on AWS or GCP.
+- Solid SQL and experience processing large datasets with Apache Spark.
+- Good engineering habits: Git, code review and automated tests.
+- Clear communication and teamwork.
+
+Nice to have
+- NLP experience with Hugging Face Transformers or LLMs.
+- Computer vision experience.
+- A/B testing in production.
+- Experience mentoring other engineers.

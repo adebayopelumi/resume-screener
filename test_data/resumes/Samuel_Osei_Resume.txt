@@ -1,0 +1,25 @@
+SAMUEL OSEI
+Graduate Machine Learning Engineer
+Manchester, UK | samuel.osei@example.com | +44 555 0104
+
+SUMMARY
+Recent MSc graduate in Artificial Intelligence looking for my first full-time machine learning engineer role. I learn fast and like building things end to end.
+
+PROJECTS
+- MSc thesis: fine-tuned transformer models with Hugging Face and PyTorch for Twi-English translation; improved BLEU by 4 points over the baseline.
+- Movie recommender: trained a scikit-learn model, wrapped it in a FastAPI service and deployed it in Docker on a free cloud tier.
+- Kaggle demand forecasting competition: top 15% with LightGBM and careful feature engineering.
+
+EXPERIENCE
+Machine Learning Intern | Datafield | Summer 2024
+- Cleaned data with pandas, evaluated models and wrote unit tests; all work reviewed through Git pull requests.
+
+Teaching Assistant, Introduction to Python | University of Manchester | 2024 - 2025
+- Ran weekly lab sessions for 60 first-year students.
+
+EDUCATION
+MSc Artificial Intelligence, University of Manchester - 2025
+BSc Computer Engineering, KNUST - 2023
+
+SKILLS
+Python, PyTorch, scikit-learn, Hugging Face, pandas, NumPy, SQL, FastAPI, Docker, Git, LightGBM
