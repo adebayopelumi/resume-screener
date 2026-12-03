@@ -1,0 +1,7 @@
+[server]
+# Streamlit's file watcher inspects every imported module so it can reload
+# the app when code changes. The transformers library has image modules that
+# need torchvision, which ResumeInt does not use, so the watcher filled the
+# terminal with harmless "No module named 'torchvision'" errors.
+# With the watcher off, restart the app to pick up code changes.
+fileWatcherType = "none"
